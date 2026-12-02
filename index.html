@@ -291,11 +291,11 @@ function vHoje(){const w=where(),L=w.L;
 
 function vRoteiro(){const L=days(),t=todayISO();const mi=L.reduce((s,d)=>s+dayTotals(d).mi,0),c=L.reduce((s,d)=>s+dayTotals(d).cost,0),incl=num(S.cfg.milesIncl)||2000;
   const addDay=`<button class="btn pri" style="width:100%;min-height:54px;font-size:18px;margin:6px 0" data-act="newday">+ Dia</button>`;
-  return `${addDay}
+  return `
   ${L.map(d=>`<article class="day ${d.date===t?'now':''}"><div class="d">${esc(fd(d.date,{day:'2-digit'}))}<small>${esc(fd(d.date,{month:'short'}))} · ${esc(fd(d.date,{weekday:'short'}))}</small></div>
    <div>${(d.legs||[]).length?sched(d).map(s=>legRow(d,s,d.legs.length)).join(''):'<p class="small mut">Sem trechos.</p>'}
    <div class="acts"><button class="btn" data-act="leg" data-id="${esc(d.id)}" data-i="-1">+ Trecho</button></div></div></article>`).join('')||'<div class="empty">Sem dias.</div>'}
-  ${L.length?addDay:''}
+  ${addDay}
   ${mi||c?`<div class="card"><div class="small mut">Planejado no roteiro</div><b style="font-size:20px">${esc(f1(mi))} mi de RV</b> <span class="small ${mi>incl*.85?'late':'mut'}">de ${esc(f1(incl))} incluídas${mi>incl*.85?' — margem apertada':''}</span>${c?`<div class="small">Uber/transporte previsto: <b>${esc(money(c))}</b></div>`:''}<div class="meter"><i style="width:${Math.min(100,mi/incl*100).toFixed(1)}%;${mi>incl*.85?'background:var(--red)':''}"></i></div></div>`:''}
   <div class="card"><h3>Planilha do roteiro</h3><p class="small mut">Colunas: Data, Origem, endereço, Destino, endereço, Saída, Tempo, Chegada, Rota Maps, Custo, Distância, Gasolina, Tipo. Só as datas que estão na planilha são atualizadas.</p><div class="row"><label class="btn blue">Importar planilha<input type="file" id="impx" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden></label><button class="btn" data-act="xlx">Baixar em Excel</button></div></div>`}
 
