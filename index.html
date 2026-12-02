@@ -172,7 +172,8 @@ function legHora(l){return l.dep==null?'':(l.kind==='comp'?`compromisso às ${hh
 function legStops(l){return vis().filter(v=>v.legId&&v.legId===l.id)}
 function legRow(d,s,n){const l=s.l;const a=l.fromAddr||l.from,b=l.toAddr||l.to;const air=modeOf(l)==='Aéreo';
   const st='display:grid;place-items:center;text-decoration:none;min-width:66px;min-height:46px;font-size:16px';const gen='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+travelMode(l)+'&dir_action=navigate';
-  const gps=air?'':`<span class="sb"><a class="ib go" style="${st}" href="${esc(safeLink(l.link)||gen)}" target="_blank" rel="noopener">Maps</a><a class="ib" style="background:#33ccff;color:#062a3a;${st}" href="${esc(wazeURL(b))}" target="_blank" rel="noopener">Waze</a></span>`;
+  const lk=safeLink(l.link);const ub=isUberLink(lk)||(!lk&&modeOf(l)==='Uber');
+  const gps=air?'':(ub?`<span class="sb"><a class="ib" style="background:#000;color:#fff;${st}" href="${esc(isUberLink(lk)?lk:uberURL(b))}" target="_blank" rel="noopener">Uber</a></span>`:`<span class="sb"><a class="ib go" style="${st}" href="${esc(lk||gen)}" target="_blank" rel="noopener">Maps</a></span>`);
   const sd=l.dep==null&&!l.actDep?'--:--':hhmm(s.eDep),sa=l.dep==null&&!l.actArr&&!l.actDep?'--:--':(l.dur!=null||l.actArr?hhmm(s.eArr):'--:--');
   const ps=legStops(l);
   return `<div class="leg2" style="align-items:start;padding:14px 0"><div data-act="leg" data-id="${esc(d.id)}" data-i="${s.i}" style="cursor:pointer">
